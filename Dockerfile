@@ -1,8 +1,8 @@
 # Dockerfile
 FROM python:3.11-slim-bookworm
 
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
+# Install system dependencies (upgrade first so base-image packages get security fixes)
+RUN apt-get update && apt-get upgrade -y && apt-get install -y \
     ffmpeg \
     libffi-dev \
     libnacl-dev \
