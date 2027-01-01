@@ -1,6 +1,9 @@
 # Dockerfile
 FROM python:3.11-slim-bookworm
 
+# Bump to force a rebuild that pulls current Debian security fixes
+ARG SECURITY_REFRESH=2026-12-31
+
 # Install system dependencies (upgrade first so base-image packages get security fixes)
 RUN apt-get update && apt-get upgrade -y && apt-get install -y \
     ffmpeg \
